@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     // البث (stream) إجباري هنا — الحد الأقصى للتوكنز (حتى 100000) قد يستغرق دقائق طويلة نظرياً،
     // وواجهة Anthropic البرمجية ترفض طلبات create() العادية بهذا الحجم وتطلب البث صراحة
     const stream = client.messages.stream({
-      model: 'claude-opus-5',
+      model: 'claude-sonnet-5-5',
       max_tokens: maxTokens,
       messages: [{ role: 'user', content: ctx.prompt }],
     });
