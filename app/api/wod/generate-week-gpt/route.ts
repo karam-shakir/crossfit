@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
     const maxTokens = Math.min(100000, Math.max(24000, days * 8000 + 6000));
 
     const completion = await client.chat.completions.create({
-      model: 'gpt-5',
+      // gpt-5 أُوقف (shutdown 2026-12-11) — البديل الرسمي gpt-6.2-sol حسب صفحة OpenAI deprecations
+      model: 'gpt-6.2-sol',
       messages: [{ role: 'user', content: ctx.prompt }],
       response_format: { type: 'json_object' },
       max_completion_tokens: maxTokens,
